@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>スマホ同期 · ツイ拓</title>
+<link rel="icon" href="icons/32.png">
+<link rel="stylesheet" href="library.css">
+<link rel="stylesheet" href="sync/sync.css">
+<script type="module" src="sync/settings.mjs"></script>
+<body>
+  <header><a class="brand" href="library.html"><img class="brand-mark" src="icons/bookmark.svg" alt="">ツイ拓</a><a class="help-link" href="help.html#mobile-start" aria-label="使い方" title="使い方">?</a></header>
+  <main class="sync-panel">
+    <h1>スマホ同期</h1>
+    <p>保存済みの本文・メモ・分類・画像URLを、PCから自分のFirebaseアカウントへ送ります。スマホで編集した内容は、PCで同期すると保存庫に反映されます。</p>
+    <p id="sync-status" role="status"></p>
+    <p><a id="site" target="_blank" rel="noopener noreferrer" hidden>スマホ版を開く</a></p>
+    <form id="sync-login">
+      <div id="connection-setup">
+        <label>Firebase プロジェクトID <input id="project" required autocomplete="off" spellcheck="false"></label>
+        <label>Firebase Web APIキー <input id="key" required autocomplete="off" spellcheck="false"></label>
+      </div>
+      <label>メールアドレス <input id="email" type="email" required autocomplete="username"></label>
+      <label>パスワード <input id="password" type="password" required minlength="6" autocomplete="current-password"></label>
+      <div class="button-row">
+        <button type="submit" class="accent">ログインして同期を開始</button>
+        <button type="submit" id="create-account">新規アカウントを作成して同期</button>
+      </div>
+    </form>
+    <section id="sync-actions" hidden>
+      <p id="account"></p>
+      <button id="sync-now" class="accent" type="button">今すぐ同期</button>
+      <button id="disconnect" type="button">同期を停止</button>
+    </section>
+  </main>
+</body>
+</html>

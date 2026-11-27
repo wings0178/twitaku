@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ja" data-surface="pc"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ツイ拓の使い方</title><link rel="icon" href="icons/bookmark.svg"><link rel="stylesheet" href="help.css"><script src="help.js" defer></script></head>
+<body><header class="top"><span><img src="icons/bookmark.svg" alt="" width="32" height="32"><strong>ツイ拓</strong></span><a data-extension-only href="library.html">保存庫に戻る</a><a data-web-help href="./">保存一覧に戻る</a></header>
+<main><h1>ツイ拓の使い方</h1>
+  <div class="layout">
+    <nav aria-label="目次"><h2>目次</h2><ul><li data-pc-help><a href="#save">Xで投稿を保存する</a></li><li data-pc-help><a href="#organize">探す・分類する</a></li><li data-pc-help><a href="#export">画像付きで書き出す</a></li><li data-pc-help><a href="#batch">まとめて分類する</a></li><li data-pc-help><a href="#backup">引っ越しと復元</a></li><li><a href="#pc-install">Windowsで初めて使う</a></li><li><a href="#mobile-start">スマホと同期する</a></li><li><a href="#mobile-list">保存一覧を使う</a></li><li><a href="#mobile-edit">メモや分類を変える</a></li><li><a href="#mobile-trash">ごみ箱から戻す</a></li><li><a href="#mobile-export">投稿を選んで書き出す</a></li><li><a href="#share-download">投稿を共有する・動画を保存する</a></li><li><a href="#mobile-trouble">投稿や変更が出ないとき</a></li><li><a href="#making-of">小話</a></li></ul></nav>
+    <article>
+      <section id="save" data-pc-help><h2>Xで投稿を保存する</h2>
+        <ol><li>Xの投稿の操作列で、右端の栞を押します。チェックが付くと登録済みです。</li>
+        <li>同じ操作列の一覧アイコン、またはブラウザーのツイ拓アイコンで保存庫を開きます。</li></ol>
+        <p>設定の「いいねした投稿も保存」がオンなら、このブラウザーで押したXのいいねも同じ保存一覧に入ります。</p>
+        <p>PC版だけ使う場合は「URLを追加」から登録できます。本文が取得されていないときは、メモに残せます。</p>
+      </section>
+      <section id="organize" data-pc-help><h2>探す・分類する</h2>
+        <ol><li>上の検索欄に語句を入れるか、左の「未分類」や分類名を開きます。</li>
+        <li>投稿の下にある「分類を追加・外す」を押し、分類にチェックを付けて「変更を保存」を押します。1件を複数の分類に入れられます。</li>
+        <li>分類を作るときは、左の「分類」の横にある「＋」を押します。</li></ol>
+        <figure><img src="help-media/phone-list.png" alt="一覧の左に分類が並ぶ画面例" loading="lazy"></figure>
+      </section>
+      <section id="export" data-pc-help><h2>PCで書き出す</h2>
+        <p>Chrome・Edgeの保存一覧では、<a href="#mobile-export">投稿を選んで書き出す</a>手順を使います。Windowsの本体アプリでは投稿をクリックして選び、複数選ぶときは Ctrl キーを押しながらクリックします。「書き出し」→「選んだ投稿」から形式を選べます。</p>
+        <p>画像付きHTMLを印刷するときは、保存したファイルをブラウザーで開き、上の「標準」「画像を大きく」「2段組」から選びます。PDFにする場合は印刷画面で「PDFに保存」を選びます。</p>
+      </section>
+      <section id="batch" data-pc-help><h2>複数の投稿をまとめて分類する</h2>
+        <p>拡張機能の「使い方」から「まとめて分類」を開くと、投稿のID、本文の抜粋、現在の分類が表示されます。</p><p data-extension-only><a href="organize.html">まとめて分類を開く</a></p>
+        <p>「分類の追加」に投稿IDと分類IDの組を貼り付けて保存します。今ある分類に追加されます。</p>
+      </section>
+      <section id="backup" data-pc-help><h2>引っ越しと復元</h2>
+        <p>「設定」の「保存庫」にある「バックアップ」で、本文・メモ・分類をSQLiteファイルに保存できます。戻すときは同じ欄の「バックアップから復元」を使います。</p>
+        <p>画像そのものを手元に残す場合は「画像付きHTML」か、拡大表示した画像の「JPEGで保存」を使います。</p>
+      </section>
+      <section id="pc-install" class="mobile-guide">
+        <h2>Windowsで初めて使う</h2>
+        <p>スマホに投稿を送る機能は、Windows版ツイ拓に同梱のChrome・Edge拡張に入っています。PCのブラウザーですでにツイ拓の保存一覧を開ける場合は、<a href="#mobile-start">スマホと同期する</a>へ進みます。</p>
+        <div class="manual-layout">
+          <ol class="manual-steps">
+            <li>Windows版のフォルダーを用意します。ZIPで受け取った場合はエクスプローラーの「ダウンロード」にあるZIPを右クリックして<strong>「すべて展開」</strong>を押し、展開したフォルダーを開きます。すでにWindows版を持っている場合は、ツイ拓のフォルダーを開きます。</li>
+            <li>フォルダー内の<strong>「接続設定を登録.cmd」</strong>をダブルクリックします。黒い画面に「X_LIBRARY_INSTALLED」と表示されたら、キーを押して閉じます。</li>
+            <li>次の手順で選べるよう、同じフォルダーに<strong>「extension」</strong>があることを確認します。</li>
+          </ol>
+          <figure><img src="help-media/pc-install-files.png" width="660" height="350" alt="Windows版のファイル位置。1は展開したX保存庫フォルダー、2は接続設定を登録、3はextensionフォルダー" loading="lazy"><figcaption>Windows版フォルダーの見取り図</figcaption></figure>
+        </div>
+        <div class="manual-layout">
+          <ol class="manual-steps">
+            <li>Chromeのアドレス欄に <code>chrome://extensions</code> と入力し、Enterキーを押します。Edgeなら <code>edge://extensions</code> です。</li>
+            <li><strong>「デベロッパー モード」</strong>（Edgeは「開発者モード」）をオンにします。</li>
+            <li>Chromeの<strong>「パッケージ化されていない拡張機能を読み込む」</strong>（Edgeは「展開して読み込み」）を押し、さきほどの <strong>extension</strong> フォルダーを選びます。</li>
+          </ol>
+          <figure><img src="help-media/pc-install-browser.png" width="1024" height="154" alt="Chromeの拡張機能画面。2はデベロッパーモード、3は拡張機能を読み込むボタン" loading="lazy"><figcaption>Chromeの拡張機能画面</figcaption></figure>
+        </div>
+        <p>ツイ拓が表示されたら、Chrome右上のパズルの形の「拡張機能」からツイ拓を選ぶと保存一覧が開きます。初回にすでに開いていたXのタブは再読み込みします。Windows版のファイルは、ツイ拓の提供元から受け取ります。</p>
+      </section>
+      <section id="mobile-start" class="mobile-guide">
+        <h2>スマホと同期する</h2>
+        <div class="manual-layout">
+          <ol class="manual-steps">
+            <li>PCのブラウザーでツイ拓の保存一覧を開き、右上の<strong>「設定」</strong>アイコンを押します。</li>
+            <li>「スマホ同期」の<strong>「スマホ同期の設定を開く」</strong>を押します。</li>
+          </ol>
+          <figure><img src="help-media/pc-sync-toolbar.png" width="595" height="100" alt="PCの保存一覧。1は右上の設定アイコン" loading="lazy"><img src="help-media/pc-sync-entry.png" width="550" height="101" alt="PCの設定画面。2はスマホ同期の設定を開く" loading="lazy"><figcaption>PCの保存一覧の設定</figcaption></figure>
+        </div>
+        <div class="manual-layout">
+          <ol class="manual-steps">
+            <li>同期用のメールアドレスとパスワードを入力します。</li>
+            <li>初めてなら<strong>「新規アカウントを作成して同期」</strong>を押します。アカウントがある場合は<strong>「ログインして同期を開始」</strong>です。</li>
+            <li>PCに「同期済み」と出たら、スマホで<a href="https://twitaku-sync.pages.dev/">スマホ版のツイ拓</a>を開き、同じアカウントでログインします。PCからすぐに送りたいときは<strong>「今すぐ同期」</strong>を押します。</li>
+          </ol>
+          <figure><img src="help-media/pc-sync-login.png" width="640" height="412" alt="PCのスマホ同期画面。1は入力欄、2は同期を開始する二つのボタン" loading="lazy"><figcaption>PCで初めて同期するとき</figcaption></figure>
+        </div>
+        <figure class="sync-confirmation"><img src="help-media/phone-sync-pc.png" width="496" height="320" alt="PCのスマホ同期画面に同期済みと今すぐ同期が表示されている" loading="lazy"><figcaption>同期が済んだPCの画面</figcaption></figure>
+      </section>
+      <section id="mobile-list" class="mobile-guide">
+        <h2>保存一覧を使う</h2>
+        <div class="manual-layout">
+          <ol class="manual-steps">
+            <li><strong>URLを追加</strong>で、コピーしたURLを貼り付けます。本文を残す場合は本文欄にも入力し、「追加」を押します。</li>
+            <li><strong>更新</strong>で、PCから送られた投稿や変更を取り込みます。</li>
+            <li><strong>分類の「＋」</strong>で、分類を作成・改名・削除できます。PCと共通の分類です。</li>
+          </ol>
+          <figure><img src="help-media/phone-list.png" width="390" height="488" alt="スマホの保存一覧。1はURLを追加、2は更新、3は分類の管理" loading="lazy"><figcaption>スマホの保存一覧</figcaption></figure>
+        </div>
+        <p>投稿を探すには、上の検索欄や「すべて」「未分類」を使います。投稿のタグアイコンにピンクの点があれば未分類です。</p>
+      </section>
+      <section id="mobile-edit" class="mobile-guide">
+        <h2>メモや分類を変える</h2>
+        <div class="manual-layout">
+          <div>
+            <p>保存一覧で投稿をタップすると、詳細が開きます。</p>
+            <ol class="manual-steps">
+              <li><strong>分類を変更</strong>で、入れたい分類にチェックを付け、「保存」を押します。</li>
+              <li><strong>メモ</strong>を書き換えたら、「変更を保存」を押します。</li>
+              <li><strong>ごみ箱アイコン</strong>で、投稿を保存庫のごみ箱へ移します。</li>
+            </ol>
+          </div>
+          <figure><img src="help-media/phone-detail.png" width="390" height="730" alt="投稿の詳細。1は分類変更、2はメモの保存、3はごみ箱への移動" loading="lazy"><figcaption>スマホの投稿詳細</figcaption></figure>
+        </div>
+      </section>
+      <section id="mobile-trash" class="mobile-guide">
+        <h2>ごみ箱から投稿を戻す</h2>
+        <div class="manual-layout">
+          <ol class="manual-steps">
+            <li>保存一覧の左にある<strong>ごみ箱</strong>を開きます。</li>
+            <li>戻したい投稿の<strong>丸い矢印</strong>（ごみ箱から戻す）を押します。投稿は「すべて」に戻ります。</li>
+          </ol>
+          <figure><img src="help-media/phone-trash.png" width="390" height="592" alt="スマホのごみ箱。1はごみ箱の入口、2は該当する投稿を戻すボタン" loading="lazy"><figcaption>スマホのごみ箱</figcaption></figure>
+        </div>
+      </section>
+      <section id="mobile-export" class="mobile-guide">
+        <h2>投稿を選んで書き出す</h2>
+        <div class="manual-layout">
+          <div><ol class="manual-steps">
+            <li>一覧の<strong>「選択」</strong>を押します。</li>
+            <li>残したい投稿にチェックを付けます。ページを移動しても選んだ投稿は残ります。</li>
+            <li><strong>「○件を書き出す」</strong>を押し、形式を選びます。画像も残すなら「画像付きHTML」にします。スマホでは「書き出す」のあと、準備ができたら「HTMLを保存」を押します。</li>
+          </ol><p>1件なら、投稿の詳細にある<strong>「この投稿を書き出す」</strong>から始められます。</p></div>
+          <figure><img src="help-media/phone-export.png" width="390" height="620" alt="スマホの保存一覧。1は選択、2は投稿のチェック欄、3は選んだ件数の書き出し" loading="lazy"><figcaption>必要な投稿を選ぶ</figcaption></figure>
+        </div>
+        <p>分類や一覧を一度に保存する場合は、右上の「まとめて書き出す」を使います。画像が多いと通信量・時間・保存容量が増えます。ファイルにはメモも入るので、他の人に渡す前に中身を確認してください。</p>
+        <p>画像付きHTMLで配信元に画像がない場合はリンクだけ残ります。書き出し結果で、配信元の画像がない場合、通信や読み込みの失敗、容量や時間の上限を見分けられます。</p>
+      </section>
+      <section id="share-download" class="mobile-guide">
+        <h2>投稿を共有する・動画を保存する</h2>
+        <ul>
+          <li>投稿の下か詳細で、四角から矢印が出ている「元投稿を共有」を押します。iPhoneでは標準の共有画面が開くので、LINEなど送りたいアプリを選びます。</li>
+          <li>標準の共有画面を使えないブラウザーでは、ツイ拓のメニューから「LINEで共有」「メールで共有」「リンクをコピー」を選べます。</li>
+          <li>投稿の詳細に出る「動画を保存」や「GIFを保存」で公開の動画を取得できます。「MP4を保存」が出たら押します。XでGIFと表示されるものは、配信時のMP4で保存できます。12秒までなら「GIF画像を作る」からGIF形式にも変換できます。非公開・削除済みなど配信がないときは元投稿を確認してください。</li>
+        </ul>
+      </section>
+      <section id="mobile-trouble" class="mobile-guide">
+        <h2>投稿や変更が表示されないとき</h2>
+        <details>
+          <summary>新しい投稿が見つからない</summary>
+          <p>PCで「今すぐ同期」を押します。「同期済み」と出たら、スマホの保存一覧で「更新」を押します。初回は投稿を数回に分けて送るため、件数が少しずつ増えます。</p>
+        </details>
+        <details>
+          <summary>「PCへの反映待ち」と出ている</summary>
+          <p>スマホで送った変更は、PCのツイ拓が同期すると保存庫に入ります。すぐ反映させるときは、PCで「今すぐ同期」を押してからスマホで「更新」を押します。</p>
+        </details>
+        <details>
+          <summary>「URLを追加」や編集ボタンが出ない</summary>
+          <p>Chromeの拡張機能画面で「ツイ拓」を再読み込みし、保存一覧の「設定」からスマホ同期を開きます。「今すぐ同期」を押したあと、スマホ版を更新します。</p>
+        </details>
+      </section>
+      <section id="making-of">
+        <h2>小話</h2>
+        <h3>Q. なんで作ったんですか？</h3>
+        <p>A. テック企業に対する根深い不信。</p>
+        <p>最近、よく分からない理由で運営にツイートが削除されたり、投稿者自身によるツイ消しがあったりするじゃないですか。せっかく記録用にいいねやブクマをしていたツイートが、それらによって失われてしまうのは一種の「損失」だなあと思ったので作りました。</p>
+        <p>また、最近では複数の情報をまとめてAIに分析させることもあると思うのですが、そうした用途を想定して、ファイルへの書き出し機能もあったら便利だなと思ったので実装しました。</p>
+        <h3>Q. 構造はどうなってるの？</h3>
+        <p class="about-byline">Codexによる解説</p>
+        <p>PCではアカウントを作らずに使えます。Chrome・Edgeの拡張が、登録したときにXで取得できた本文や画像のURLをWindowsの保存用プログラムに渡します。保存の本体はPCのSQLiteファイルです。</p>
+        <div class="architecture">
+        <figure>
+          <figcaption>PCで保存するとき</figcaption>
+          <ol class="data-flow" aria-label="Xの投稿からPCの保存庫までの経路">
+            <li><strong>Xの投稿</strong><span>栞・いいねから登録</span></li>
+            <li><strong>ツイ拓の拡張</strong><span>取得できた本文とURLを渡す</span></li>
+            <li><strong>PCの保存庫</strong><span>SQLiteに本文・メモ・分類を保存</span></li>
+          </ol>
+        </figure>
+        <figure>
+          <figcaption>スマホも使うとき</figcaption>
+          <ol class="data-flow two-way" aria-label="PCの保存庫とスマホがFirebaseを経由して同期する経路">
+            <li><strong>PCのツイ拓</strong><span>保存庫の差分を送信・受信</span></li>
+            <li><strong>Firebase</strong><span>アカウントごとに投稿と変更を保持</span></li>
+            <li><strong>スマホのブラウザー</strong><span>同じアカウントで閲覧・編集</span></li>
+          </ol>
+        </figure>
+        </div>
+        <p>スマホで変更したメモや分類は、次にPCが同期すると保存庫へ反映されます。画像・動画の本体は普段の同期には入れません。画像付きHTMLを作るときは、配信元から取れた画像を縮めてファイルに入れます。記録した本文やメモは、PCの保存庫から見返せます。</p>
+        <h3>制作の流れ</h3>
+        <ol class="release-flow" aria-label="ツイ拓の主な更新">
+          <li><time datetime="2026-10">2026年10月</time><h4>X保存庫</h4><p>PCに投稿を保存し、検索・分類できるようにしました。画像URL・引用・動画の表紙も保存対象に加わりました。</p></li>
+          <li><time datetime="2026-11-06">11月6日</time><h4>ツイ拓に改名</h4><p>名前とアイコンを変更し、一覧のページを送ったときに先頭から見られるようにしました。</p></li>
+          <li><time datetime="2026-11-20">11月19〜20日</time><h4>画像と一緒に書き出す</h4><p>ファイル名と保存先を選べるようにして、画像付きHTML、A4の印刷レイアウト、まとめて分類を追加しました。</p></li>
+          <li><time datetime="2026-11-27">11月27日</time><h4>スマホ同期</h4><p>PCの保存庫がスマホでも開けるようになり、同じ分類を使った整理、メモ、ごみ箱にも対応しました。</p></li>
+          <li><time datetime="2026-11-28">11月28日</time><h4>選んだ投稿の書き出しと共有</h4><p>一覧を一つにまとめ、投稿を選んで書き出せるようにしました。公開動画・GIFの保存とスマホの標準共有も加わりました。</p></li>
+          <li><time datetime="2026-11-28">11月28日</time><h4>鳥の拓印</h4><p>ツベ拓に合わせて鳥のアイコンを描き直し、小話に保存の仕組みと制作の流れを載せました。</p></li>
+        </ol>
+      </section>
+    </article>
+  </div>
+</main></body></html>

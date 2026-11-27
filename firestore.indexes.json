@@ -1,0 +1,30 @@
+{
+  "indexes": [],
+  "fieldOverrides": [
+    {
+      "collectionGroup": "twitakuPosts",
+      "fieldPath": "payload",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "parts",
+      "fieldPath": "payload",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "twitaku",
+      "fieldPath": "categories",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "twitaku",
+      "fieldPath": "pending",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "twitaku",
+      "fieldPath": "error",
+      "indexes": []
+    }
+  ]
+}

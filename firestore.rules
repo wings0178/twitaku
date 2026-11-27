@@ -1,0 +1,61 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+    function text(value, size) {
+      return value is string && value.size() <= size;
+    }
+    function meta() {
+      let value = request.resource.data;
+      return value.keys().hasOnly(['version', 'source', 'writer', 'categories', 'changedAt', 'ready', 'editor'])
+        && value.version == 1 && value.source.matches('^[a-f0-9]{64}$')
+        && value.writer.matches('^[a-f0-9-]{36}$') && text(value.categories, 200000)
+        && (!('editor' in value) || (value.editor is int && value.editor == 2))
+        && value.ready is bool && value.changedAt == request.time;
+    }
+    function head() {
+      let value = request.resource.data;
+      return value.count is int && value.count >= 0 && value.changedAt == request.time
+        && (value.count == 0 && value.keys().hasOnly(['count', 'changedAt'])
+          || value.count > 0 && value.keys().hasOnly(['count', 'changedAt', 'version', 'payload'])
+          && value.version.matches('^[a-f0-9]{32}$') && text(value.payload, 600000));
+    }
+    match /users/{uid}/twitaku/meta {
+      allow get: if owner(uid);
+      allow create: if owner(uid) && meta();
+      allow update: if owner(uid) && meta() && request.resource.data.writer == resource.data.writer
+        && request.resource.data.source == resource.data.source;
+    }
+    match /users/{uid}/twitaku/folders {
+      function folderQueue() {
+        let value = request.resource.data;
+        return value.keys().hasOnly(['source', 'writer', 'pending', 'error'])
+          && value.source is string && value.source.matches('^[a-f0-9]{64}$')
+          && value.writer is string && value.writer.matches('^[a-f0-9-]{36}$')
+          && text(value.pending, 24000) && text(value.error, 160);
+      }
+      function currentMirror() {
+        let mirror = get(/databases/$(database)/documents/users/$(uid)/twitaku/meta).data;
+        return mirror.ready && mirror.source == request.resource.data.source
+          && mirror.writer == request.resource.data.writer;
+      }
+      allow get: if owner(uid);
+      allow create: if owner(uid) && folderQueue() && currentMirror()
+        && request.resource.data.pending == '[]' && request.resource.data.error == '';
+      allow update: if owner(uid) && folderQueue()
+        && request.resource.data.source == resource.data.source
+        && request.resource.data.writer == resource.data.writer;
+    }
+    match /users/{uid}/twitakuPosts/{post} {
+      allow read: if owner(uid);
+      allow create, update: if owner(uid) && head();
+      match /parts/{part} {
+        allow get, delete: if owner(uid);
+        allow create, update: if owner(uid) && part.matches('^[a-f0-9]{32}-[0-9]+$')
+          && request.resource.data.keys().hasOnly(['payload']) && text(request.resource.data.payload, 600000);
+      }
+    }
+  }
+}

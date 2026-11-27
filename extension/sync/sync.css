@@ -1,0 +1,45 @@
+.sync-panel { max-width: 640px; margin: 24px auto; padding: 20px; }
+.sync-panel form label, .sync-options label { display: grid; gap: 5px; margin-block: 14px; }
+.sync-panel input, .sync-reader #search { width: 100%; font-size: 16px; }
+.sync-panel p, #sync-info { overflow-wrap: anywhere; }
+.sync-status { margin: 0; padding: 8px 16px; color: var(--muted); border-bottom: 1px solid var(--line); }
+.sync-status:empty { display: none; }
+#sync-note { white-space: pre-wrap; overflow-wrap: anywhere; }
+#sync-date-start, #sync-date-end { min-width: 0; }
+.sync-nav-title { display: block; }
+@media(max-width: 550px) {
+  .sync-reader .list-head { flex-wrap: wrap; }
+  .sync-reader .dates { flex-wrap: wrap; }
+  .sync-reader nav .category-heading { text-align: center; font-size: 12px; }
+  .sync-reader nav button { min-height: 44px; }
+  .sync-reader .list-tools .icon-button, .sync-reader #close-detail { min-width: 44px; min-height: 44px; }
+  .sync-reader .post-preview { font-size: 16px; }
+  .sync-reader #detail:not([hidden]) { width: 100vw; max-height: 100dvh; padding-bottom: max(24px, env(safe-area-inset-bottom)); }
+}
+
+.sync-reader #assign-folders { margin-top: 8px; }
+.sync-reader .sync-options input, .sync-reader .sync-options select { max-width: 100%; font-size: 16px; }
+.sync-reader #assign-choices { max-height: min(45dvh, 360px); overflow: auto; margin-block: 8px; }
+.sync-reader #assign-choices label { display: flex; align-items: center; min-height: 44px; margin: 0; padding: 4px 8px; gap: 10px; }
+.sync-reader #folders-dialog, .sync-reader #assign-dialog { width: min(92vw, 460px); }
+.sync-reader #folder-delete-confirm { border-top: 1px solid var(--line); margin-top: 10px; padding-top: 8px; }
+.sync-reader #folder-feedback:empty, .sync-reader #assign-feedback:empty { display: none; }
+@media(max-width: 550px) {
+  .sync-reader .list-tools { flex-wrap: wrap; }
+  .sync-reader #manage-folders, .sync-reader #assign-folders, .sync-reader dialog button { min-height: 44px; }
+}
+
+.sync-reader #add-dialog { width: min(92vw, 460px); }
+.sync-reader #add-dialog textarea, .sync-reader #note { font-size: 16px; resize: vertical; }
+.sync-reader #add-dialog textarea { width: 100%; }
+.sync-reader #post-feedback:empty, .sync-reader #add-feedback:empty { display: none; }
+.sync-reader nav #manage-folders { min-width: 32px; width: auto; margin: 0; padding: 4px; }
+@media(max-width: 550px) {
+  .sync-reader .category-heading { margin-block: 6px; }
+  .sync-reader .category-heading #manage-folders { min-width: 44px; }
+  .sync-reader .detail-actions button, .sync-reader .detail-save button { min-height: 44px; }
+}
+
+@media (max-width: 550px) {
+  .sync-reader header .help-link { width: 44px; height: 44px; }
+}

@@ -1,0 +1,17 @@
+[data-xl-controls]{display:inline-flex;flex:none;align-items:center;gap:2px;padding:0;font:12px/1.4 system-ui,sans-serif;color:inherit;position:relative;}
+[data-xl-heart-cell]{display:flex!important;flex-direction:row!important;align-items:center;justify-content:flex-start;gap:4px;flex-basis:32px!important;min-width:max-content!important;}
+[data-xl-placement="utility"]{margin-inline-start:6px;}
+[data-xl-controls].xl-below{display:flex;justify-content:flex-end;margin:3px 0 0;}
+[data-xl-controls] button{appearance:none;border:1px solid transparent;border-radius:50%;padding:4px;background:transparent;color:inherit;font:inherit;cursor:pointer;height:28px;width:28px;flex:none;display:inline-flex;align-items:center;justify-content:center;}
+[data-xl-controls] svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+[data-xl-controls] [data-xl-kind="important"]{color:#c13c77;}
+[data-xl-controls] [data-xl-kind="important"].xl-saved svg{fill:currentColor;}
+[data-xl-controls] button:hover{background:#c13c7722;}
+[data-xl-controls] button:focus-visible{outline:2px solid #c13c77;outline-offset:2px;}
+[data-xl-controls] button:disabled{opacity:.5;cursor:wait;}
+[data-xl-controls] button.xl-saved{color:#c13c77;background:#c13c7714;}
+[data-xl-status]{position:absolute;right:0;top:100%;z-index:1;font-size:11px;max-width:260px;min-width:160px;padding:2px 4px;border-radius:3px;background:Canvas;color:CanvasText;overflow-wrap:anywhere;pointer-events:none;}
+[data-xl-status].xl-error{font-weight:650;}
+[data-xl-reload]{position:fixed;z-index:10000;inset:auto 16px 16px auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px;max-width:min(420px,calc(100vw - 32px));box-sizing:border-box;padding:10px 12px;border:1px solid #c13c77;border-radius:8px;background:Canvas;color:CanvasText;font:13px/1.5 system-ui,sans-serif;}
+[data-xl-reload] button{font:inherit;font-weight:650;cursor:pointer;border:1px solid #c13c77;border-radius:6px;padding:5px 8px;background:Canvas;color:CanvasText;}
+[data-xl-reload] button:focus-visible{outline:2px solid #c13c77;outline-offset:2px;}

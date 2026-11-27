@@ -1,0 +1,57 @@
+{
+  "manifest_version": 3,
+  "name": "ツイ拓",
+  "version": "1.4.6",
+  "description": "Xの投稿をPCに保存・分類・書き出し。希望する場合はスマホとも同期できます。",
+  "permissions": [
+    "storage",
+    "nativeMessaging",
+    "contextMenus",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://identitytoolkit.googleapis.com/*",
+    "https://securetoken.googleapis.com/*",
+    "https://firestore.googleapis.com/*"
+  ],
+  "optional_host_permissions": [
+    "https://pbs.twimg.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "ツイ拓を開く",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png"
+    }
+  },
+  "options_page": "library.html",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://x.com/*",
+        "https://twitter.com/*"
+      ],
+      "js": [
+        "x-adapter.js"
+      ],
+      "css": [
+        "x-buttons.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'"
+  },
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtDe8zhfaTyaxcRJq/wrJnhLW8Nck2NbTBGN1qA13ylltwIxrBJB4p+/cUbvUAVepAv7k5eQIMb3T1IZ7oHtSP1G+7Hj3EaInnDyiCQxBXbPv2hw3+gFjHybtZlvPWpYCYBX8FH/2ZDuoTLju6wSmFlBnZR0ZL5PiNSyNEAAxDoHQ/7LmMbDAR+OXP42N0YvBuU+NI7RlCXWbdwiH37zQTfhbKjHkHSuKi+904UpcdKGHGNtMt2+g39X7W2NeEnOFylGzQTIDCvF1EmQNnI242d6U1GbBsPV9NIs0Cq+4kKfTzGrw0/3n8uMJ4+uZRpAwxL4Oie9JI/S9kH76ED2s6QIDAQAB"
+}

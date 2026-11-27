@@ -1,0 +1,15 @@
+{
+  "id": "./",
+  "name": "ツイ拓",
+  "short_name": "ツイ拓",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#ffffff",
+  "background_color": "#ffffff",
+  "icons": [
+    {"src": "icons/128.png", "sizes": "128x128", "type": "image/png"},
+    {"src": "icons/bookmark.svg", "sizes": "any", "type": "image/svg+xml"}
+  ]
+}

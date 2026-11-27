@@ -1,0 +1,10 @@
+/app/
+/dist/
+/.build/
+/保存データ/
+/settings.json
+/native-manifest.json
+*.lnk
+*.sqlite*
+*.zip
+__pycache__/
