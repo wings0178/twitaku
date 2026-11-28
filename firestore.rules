@@ -22,10 +22,50 @@ service cloud.firestore {
           || value.count > 0 && value.keys().hasOnly(['count', 'changedAt', 'version', 'payload'])
           && value.version.matches('^[a-f0-9]{32}$') && text(value.payload, 600000));
     }
+    function bounded(uid) {
+      return exists(/databases/$(database)/documents/users/$(uid)/twitakuWindow/index);
+    }
+    function legacyActive(uid) {
+      return !bounded(uid) && exists(/databases/$(database)/documents/users/$(uid)/twitaku/meta);
+    }
+    function readyToMigrate(uid, value) {
+      let legacy = /databases/$(database)/documents/users/$(uid)/twitaku/meta;
+      let queue = /databases/$(database)/documents/users/$(uid)/twitaku/folders;
+      return (!existsAfter(legacy) || (getAfter(legacy).data.source == value.source
+        && getAfter(legacy).data.writer == value.writer))
+        && (!existsAfter(queue) || (getAfter(queue).data.pending == '[]'
+        && getAfter(queue).data.source == value.source && getAfter(queue).data.writer == value.writer));
+    }
+    function windowIndex() {
+      let value = request.resource.data;
+      return value.keys().hasOnly(['source', 'writer', 'hashes', 'categories', 'count', 'total', 'bytes', 'pins', 'changedAt'])
+        && value.source.matches('^[a-f0-9]{64}$') && value.writer.matches('^[a-f0-9-]{36}$')
+        && text(value.hashes, 2145) && value.categories is bytes && value.categories.size() <= 48000
+        && value.count is int && value.count >= 0 && value.count <= 2000
+        && value.total is int && value.total >= value.count
+        && value.pins is int && value.pins >= 0 && value.pins <= 200 && value.pins <= value.count
+        && value.bytes is int && value.bytes >= 0 && value.bytes <= 4242304
+        && value.changedAt == request.time;
+    }
+    match /users/{uid}/twitakuWindow/index {
+      allow get: if owner(uid);
+      allow create: if owner(uid) && windowIndex() && readyToMigrate(uid, request.resource.data);
+      allow update: if owner(uid) && windowIndex()
+        && request.resource.data.writer == resource.data.writer
+        && request.resource.data.source == resource.data.source;
+    }
+    match /users/{uid}/twitakuWindow/{slot} {
+      function slotKey() {
+        return slot.matches('^(?:[0-9]|[12][0-9]|3[01])$');
+      }
+      allow get, delete: if owner(uid) && slotKey();
+      allow create, update: if owner(uid) && slotKey()
+        && request.resource.data.keys().hasOnly(['payload'])
+        && request.resource.data.payload is bytes && request.resource.data.payload.size() <= 131072;
+    }
     match /users/{uid}/twitaku/meta {
       allow get: if owner(uid);
-      allow create: if owner(uid) && meta();
-      allow update: if owner(uid) && meta() && request.resource.data.writer == resource.data.writer
+      allow update: if owner(uid) && !bounded(uid) && meta() && request.resource.data.writer == resource.data.writer
         && request.resource.data.source == resource.data.source;
     }
     match /users/{uid}/twitaku/folders {
@@ -42,18 +82,20 @@ service cloud.firestore {
           && mirror.writer == request.resource.data.writer;
       }
       allow get: if owner(uid);
-      allow create: if owner(uid) && folderQueue() && currentMirror()
+      allow create: if owner(uid) && !bounded(uid) && folderQueue() && currentMirror()
         && request.resource.data.pending == '[]' && request.resource.data.error == '';
-      allow update: if owner(uid) && folderQueue()
+      allow update: if owner(uid) && !bounded(uid) && folderQueue()
         && request.resource.data.source == resource.data.source
         && request.resource.data.writer == resource.data.writer;
     }
     match /users/{uid}/twitakuPosts/{post} {
       allow read: if owner(uid);
-      allow create, update: if owner(uid) && head();
+      allow create, update: if owner(uid) && legacyActive(uid) && head();
+      allow delete: if owner(uid) && bounded(uid);
       match /parts/{part} {
         allow get, delete: if owner(uid);
-        allow create, update: if owner(uid) && part.matches('^[a-f0-9]{32}-[0-9]+$')
+        allow list: if owner(uid) && bounded(uid);
+        allow create, update: if owner(uid) && legacyActive(uid) && part.matches('^[a-f0-9]{32}-[0-9]+$')
           && request.resource.data.keys().hasOnly(['payload']) && text(request.resource.data.payload, 600000);
       }
     }

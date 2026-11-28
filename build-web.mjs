@@ -6,12 +6,12 @@ import {resolve} from 'node:path';
 const base = fileURLToPath(new URL('.', import.meta.url));
 const dist = resolve(base, 'dist');
 const assets = [
-  ['web', ['index.html', 'reader.mjs', 'model.mjs', 'folders.mjs', 'image-export.mjs', 'manifest.webmanifest']],
+  ['web', ['index.html', 'reader.mjs', 'model.mjs', 'image-export.mjs', 'manifest.webmanifest']],
   ['extension', ['library.css', 'header.mjs', 'archive-actions.mjs', 'video-save.mjs', 'gif-export.mjs', 'gifenc.mjs', 'icons.js', 'media.js', 'icons/32.png', 'icons/128.png', 'icons/180.png', 'icons/512.png',
-    'help.html', 'help.css', 'help.js',
+    'help.html', 'help.css', 'help.js', 'help-provenance.mjs',
     'help-media/pc-install-files.png', 'help-media/pc-install-browser.png', 'help-media/pc-sync-entry.png', 'help-media/pc-sync-toolbar.png', 'help-media/pc-sync-login.png',
-    'help-media/phone-sync-pc.png', 'help-media/phone-list.png', 'help-media/phone-detail.png', 'help-media/phone-trash.png', 'help-media/phone-export.png',
-    'sync/firebase.mjs', 'sync/config.mjs', 'sync/storage.mjs', 'sync/sync.css']],
+    'help-media/phone-sync-pc.png', 'help-media/phone-list.png', 'help-media/phone-export.png',
+    'sync/firebase.mjs', 'sync/words.mjs', 'sync/config.mjs', 'sync/storage.mjs', 'sync/sync.css']],
 ];
 const sw = await readFile(resolve(base, 'web/sw.template.js'), 'utf8');
 const hash = createHash('sha256').update(sw);

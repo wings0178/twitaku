@@ -4,7 +4,7 @@ Xの投稿をWindowsのPCに保存し、あとで本文・投稿者・メモか�
 
 ## Windowsで使う
 
-[Windows版ZIPをダウンロード](https://github.com/wings0178/twitaku/releases/download/v1.4.7/Twitaku-1.4.7-Windows-x64.zip)
+[Windows版ZIPをダウンロード](https://github.com/wings0178/twitaku/releases/download/v1.4.8/Twitaku-1.4.8-Windows-x64.zip)
 
 1. ZIPを右クリックして「すべて展開」を選びます。展開したツイ拓のフォルダーを開きます。
 2. フォルダー内の「接続設定を登録.cmd」をダブルクリックします。画面に `X_LIBRARY_INSTALLED` と出たら、キーを押して閉じます。
@@ -20,7 +20,7 @@ PCでの保存・検索・分類・書き出しは同期用アカウントの登
 
 PCのツイ拓の保存一覧で「設定」→「スマホ同期の設定を開く」を選びます。同期用のアカウントを作成してログインし、「同期済み」と出たら、スマホで[ツイ拓のWeb版](https://twitaku-sync.pages.dev/)を開き、同じアカウントでログインします。
 
-スマホでも保存済みの投稿を検索して、メモや分類を編集できます。スマホで行った変更はPCが次に同期したときに保存庫に入ります。[画面付きの同期手順](https://twitaku-sync.pages.dev/help#mobile-start)
+スマホでは同期済みの投稿を閲覧・検索・共有・書き出しできます。メモや分類の編集はPCで行います。[画面付きの同期手順](https://twitaku-sync.pages.dev/help#mobile-start)
 
 ## 保存データ
 

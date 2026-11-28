@@ -5,7 +5,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 VERSION = 4
-APP_VERSION = "1.4.4"
+APP_VERSION = "1.4.8"
 EXPORT_FORMATS = {
     "json": ("JSON", ".json"),
     "markdown": ("Markdown", ".md"),

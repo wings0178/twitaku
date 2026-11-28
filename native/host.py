@@ -4,6 +4,7 @@ import ctypes, json, os, struct, sys, uuid
 from pathlib import Path
 from core import Library, LibraryError, APP_VERSION, valid_url
 from sync_projection import project, source_id
+from mobile_window import pinned, set_pin, window
 
 HOST_NAME="jp.local.x_library"
 
@@ -61,6 +62,10 @@ def dispatch(request):
     try:
         if action in ("sync_index", "sync_record"):
             return project(lib, action, p)
+        if action in ("sync_window", "sync_window_part", "sync_window_cleanup"):
+            return window(lib, action, p)
+        if action == "mobile_pin":
+            return set_pin(lib, p)
         if action == "sync_folders":
             if p.get("source") != source_id(lib):
                 raise LibraryError("分類の同期先が変わりました。保存先を確認してください。")
@@ -69,10 +74,12 @@ def dispatch(request):
         if action=="list":return lib.list(p.get("filters"),offset=p.get("offset",0),limit=p.get("limit",50))
         if action=="get":
             record=lib.get(p.get("id"));record["snapshots"]=[{k:s[k] for k in ("id","captured_at","scope")} for s in record["snapshots"]]
+            record["mobile_pin"]=pinned(lib,record["id"])
             return record
         if action=="save":return lib.save(p.get("post"),p.get("category_ids"),p.get("important",False),p.get("operation_id"),liked=p.get("liked",False))
         if action=="update":
             record=lib.update(p.get("id"),p.get("changes"),p.get("revision"));record["snapshots"]=[{k:s[k] for k in ("id","captured_at","scope")} for s in record["snapshots"]]
+            record["mobile_pin"]=pinned(lib,record["id"])
             return record
         if action=="snapshot":
             record=lib.get(p.get("post_id"))

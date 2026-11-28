@@ -70,11 +70,23 @@ const documentKey = id => 'p-' + btoa(String.fromCharCode(...new TextEncoder().e
   .replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '');
 const postId = key => new TextDecoder().decode(Uint8Array.from(atob(key.slice(2).replaceAll('-', '+').replaceAll('_', '/')), c => c.charCodeAt(0)));
 
+const fromBase64 = value => Uint8Array.from(atob(value), c => c.charCodeAt(0));
+const toBase64 = value => {
+  let raw = '';
+  for (let i = 0; i < value.length; i += 8192) raw += String.fromCharCode(...value.subarray(i, i + 8192));
+  return btoa(raw);
+};
+async function decodePost(chunks) {
+  const stream = new Blob(chunks.map(fromBase64)).stream().pipeThrough(new DecompressionStream('gzip'));
+  return new Response(stream).json();
+}
+
 export function archive(config, session) {
   const database = `projects/${config.projectId}/databases/(default)`;
   const documents = `${database}/documents`;
   if (!/^[\w-]{1,128}$/.test(session.uid)) throw new Error('ユーザーIDが正しくありません。');
   const root = `users/${session.uid}`;
+  const windowRoot = `${root}/twitakuWindow`;
   const folderPath = `${root}/twitaku/folders`;
   const metaPath = `${root}/twitaku/meta`;
   const path = id => `${root}/twitakuPosts/${documentKey(id)}`;
@@ -89,6 +101,70 @@ export function archive(config, session) {
   });
 
   return {
+    async windowIndex() {
+      try {
+        const doc = await call(`/${windowRoot}/index`);
+        const f = dataFields(doc);
+        const hashes = JSON.parse(f.hashes?.stringValue || 'null');
+        const count = Number(f.count?.integerValue);
+        const total = Number(f.total?.integerValue);
+        if (!Array.isArray(hashes) || hashes.length !== 32 ||
+            hashes.some(hash => !/^(?:[a-f0-9]{64})?$/.test(hash)) ||
+            !Number.isInteger(count) || count < 0 || count > 2000 ||
+            !Number.isSafeInteger(total) || total < count) throw new Error('スマホ用の同期情報を読み込めません。');
+        const categories = JSON.parse(new TextDecoder('utf-8', {fatal: true}).decode(fromBase64(f.categories.bytesValue)));
+        if (!Array.isArray(categories)) throw new Error('スマホ用の分類を読み込めません。');
+        return {
+          source: f.source?.stringValue, writer: f.writer?.stringValue, hashes, categories, count, total,
+          pins: Number(f.pins?.integerValue), bytes: Number(f.bytes?.integerValue),
+          completedAt: f.changedAt?.timestampValue, updatedAt: doc.updateTime,
+        };
+      } catch (error) { if (error.status === 404) return null; throw error; }
+    },
+    async writeWindow(index, writer, slots, previous) {
+      const fields = {
+        source: str(index.source), writer: str(writer), hashes: str(JSON.stringify(index.hashes)),
+        categories: {bytesValue: toBase64(new TextEncoder().encode(JSON.stringify(index.categories)))},
+        count: num(index.count), total: num(index.total), bytes: num(index.bytes), pins: num(index.pins),
+      };
+      const writes = slots.map(([slot, payload]) => {
+        const where = `${windowRoot}/${slot}`;
+        return payload
+          ? update(where, {payload: {bytesValue: btoa(payload)}})
+          : {delete: `${documents}/${where}`};
+      });
+      writes.push(update(`${windowRoot}/index`, fields, previous ? {updateTime: previous.updatedAt} : {exists: false}, true));
+      await call(':commit', {writes});
+    },
+    async readWindowSlot(slot, expected) {
+      const doc = await call(`/${windowRoot}/${slot}`);
+      const raw = fromBase64(dataFields(doc).payload.bytesValue);
+      if (raw.length > 131_072) throw new Error('スマホ用の同期データが上限を超えています。');
+      const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', raw));
+      const hex = Array.from(digest, value => value.toString(16).padStart(2, '0')).join('');
+      if (hex !== expected) throw new Error('PCで同期中です。少し待ってから更新してください。');
+      const payloads = JSON.parse(new TextDecoder().decode(raw));
+      if (!Array.isArray(payloads) || payloads.length > 2000) throw new Error('スマホ用の同期データを読み込めません。');
+      const records = [];
+      for (const payload of payloads) {
+        const record = await decodePost([payload]);
+        if (!/^[a-f0-9-]{36}$/.test(record?.id) || !Array.isArray(record.category_ids) || !Array.isArray(record.snapshots)) {
+          throw new Error('同期された投稿を読み込めません。');
+        }
+        records.push(record);
+      }
+      return records;
+    },
+    async purgeLegacy(id, maxWrites) {
+      const where = path(id);
+      const query = new URLSearchParams({pageSize: String(maxWrites), 'mask.fieldPaths': 'none'});
+      const response = await call(`/${where}/parts?${query}`);
+      const names = (response.documents || []).map(doc => doc.name);
+      const complete = !response.nextPageToken && names.length < maxWrites;
+      if (complete) names.push(`${documents}/${where}`);
+      if (names.length) await call(':commit', {writes: names.map(name => ({delete: name}))});
+      return {complete, writes: names.length};
+    },
     async meta() {
       try {
         const doc = await call(`/${metaPath}`);
@@ -156,12 +232,13 @@ export function archive(config, session) {
         }
       }
     },
-    async changes(cursor, limit = 40) {
+    async changes(cursor, limit = 40, metadataOnly = false) {
       const structuredQuery = {
         from: [{collectionId: 'twitakuPosts'}],
         orderBy: [{field: {fieldPath: 'changedAt'}, direction: 'ASCENDING'}, {field: {fieldPath: '__name__'}, direction: 'ASCENDING'}],
         limit,
       };
+      if (metadataOnly) structuredQuery.select = {fields: [{fieldPath: 'count'}, {fieldPath: 'changedAt'}]};
       if (cursor) structuredQuery.startAt = {before: false, values: [time(cursor.time), ref(cursor.name)]};
       const rows = await call(`/${root}:runQuery`, {structuredQuery});
       return rows.flatMap(({document: doc}) => {
@@ -182,9 +259,7 @@ export function archive(config, session) {
         chunks.push(dataFields(doc).payload?.stringValue);
       }
       if (chunks.some(value => typeof value !== 'string' || !value)) throw new Error('同期データが不足しています。');
-      const bytes = chunks.map(value => Uint8Array.from(atob(value), c => c.charCodeAt(0)));
-      const stream = new Blob(bytes).stream().pipeThrough(new DecompressionStream('gzip'));
-      const record = await new Response(stream).json();
+      const record = await decodePost(chunks);
       if (record.id !== change.id || !Array.isArray(record.snapshots)) throw new Error('投稿の同期データが正しくありません。');
       return record;
     },

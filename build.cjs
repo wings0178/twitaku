@@ -1,6 +1,6 @@
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),cp=require('node:child_process');
 const root=__dirname,manifestPath=path.join(root,'extension','manifest.json');
-for(const name of ['core.py','host.py','desktop.py','sync_projection.py','image_export.py']){
+for(const name of ['core.py','host.py','desktop.py','sync_projection.py','mobile_window.py','image_export.py']){
   if(!fs.existsSync(path.join(root,'native',name)))throw new Error('Missing required native module: '+name);
 }
 const manifest=JSON.parse(fs.readFileSync(manifestPath,'utf8'));

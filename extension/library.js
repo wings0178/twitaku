@@ -1,8 +1,9 @@
+import {words} from './sync/words.mjs';
 import {icon,iconOnly} from './icons.js';
 import {archiveActions, exportNotice} from './archive-actions.mjs';
 import {createAttachments,createAvatar,closeViewer,videoSaveButton,releaseMedia,richText} from './media.js';
 import './header.mjs';
-const release='1.4.7';
+const release='1.4.8';
 const $=id=>document.getElementById(id);
 const state={view:'all',category:'',query:'',offset:0,total:0,categories:[],current:null,prefs:{},busy:false,selectedVersion:null};
 const views=[['all','すべて'],['uncategorized','未分類']];
@@ -90,6 +91,9 @@ async function load(){
   }catch(e){$('connection').hidden=false;$('connection').textContent=e.message;$('posts').replaceChildren(node('div','PC保存ツールへの接続を確認してください。','empty'));}
 }
 function renderDetail(p){
+  $('mobile-pin').hidden = !('mobile_pin' in p) || Boolean(p.deleted_at);
+  $('mobile-pin').textContent = words.priority;
+  $('mobile-pin').setAttribute('aria-pressed', String(Boolean(p.mobile_pin)));
   state.current=p;state.selectedVersion=null;$('detail').hidden=false;
   $('author').textContent=p.author||'投稿';
   const scope={visible:'表示本文のみ',full:'全文確認済み',url_only:'本文未取得'};
@@ -152,6 +156,20 @@ $('posts').addEventListener('click',safe(async e=>{
   if(!allowSwitch())return;renderDetail(await host('get',{id:b.dataset.id}));
 }));
 $('close-detail').addEventListener('click',()=>{if(allowSwitch()){$('detail').hidden=true;state.current=null;}});
+$('mobile-pin').addEventListener('click',safe(async () => {
+  const p = state.current;
+  if (!p || p.deleted_at) return;
+  const button = $('mobile-pin');
+  button.disabled = true;
+  try {
+    const enabled = await host('mobile_pin', {id: p.id, enabled: !p.mobile_pin});
+    if (state.current?.id === p.id) {
+      state.current.mobile_pin = enabled;
+      button.setAttribute('aria-pressed', String(enabled));
+    }
+    toast(enabled ? words.pinOn : words.pinOff);
+  } finally { button.disabled = false; }
+}));
 $('save-detail').addEventListener('click',safe(()=>apply({})));
 $('delete').addEventListener('click',safe(async()=>{const del=!state.current.deleted_at;if(del&&!confirm('投稿をごみ箱へ移動します。後から戻せます。'))return;await apply({deleted:del});$('detail').hidden=true;state.current=null;}));
 $('versions').addEventListener('change',safe(async()=>{const s=$('versions').value?await host('snapshot',{post_id:state.current.id,id:$('versions').value}):state.current;richText($('body'),s.text||'本文未取得',s);releaseMedia($('detail-media'));$('detail-media').replaceChildren(createAttachments({...state.current,...s},{toast,detail:true,images:state.prefs.showImages}));}));

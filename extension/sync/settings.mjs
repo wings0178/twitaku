@@ -1,3 +1,4 @@
+import {language, words} from './words.mjs';
 import {defaults} from './config.mjs';
 
 const $ = id => document.getElementById(id);
@@ -23,7 +24,9 @@ function render(info) {
   $('account').textContent = info.email;
   if (document.activeElement !== $('project')) $('project').value = info.projectId || defaults.projectId;
   if (document.activeElement !== $('key')) $('key').value = info.apiKey || defaults.apiKey;
-  status.textContent = [info.status, info.syncedAt && `最終同期 ${new Date(info.syncedAt).toLocaleString('ja-JP')}`].filter(Boolean).join(' · ');
+  const usage = info.running && info.usage;
+  const capacity = usage && words.usage(usage.count, usage.total, usage.bytes, usage.pins);
+  status.textContent = [info.status, capacity, info.syncedAt && words.lastSync(new Date(info.syncedAt).toLocaleString(language))].filter(Boolean).join(' · ');
 }
 
 let busy = false;

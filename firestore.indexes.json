@@ -25,6 +25,11 @@
       "collectionGroup": "twitaku",
       "fieldPath": "error",
       "indexes": []
+    },
+    {
+      "collectionGroup": "twitakuWindow",
+      "fieldPath": "*",
+      "indexes": []
     }
   ]
 }

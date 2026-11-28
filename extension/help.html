@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="ja" data-surface="pc"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ツイ拓の使い方</title><link rel="icon" href="icons/32.png"><link rel="stylesheet" href="help.css"><script src="help.js" defer></script></head>
+<title>ツイ拓の使い方</title><link rel="icon" href="icons/32.png"><link rel="stylesheet" href="help.css"><script src="help.js" defer></script><script type="module" src="help-provenance.mjs"></script></head>
 <body><header class="top"><span><img src="icons/128.png" alt="" width="32" height="32"><strong>ツイ拓</strong></span><a data-extension-only href="library.html">保存庫に戻る</a><a data-web-help href="./">保存一覧に戻る</a></header>
 <main><h1>ツイ拓の使い方</h1>
   <div class="layout">
-    <nav aria-label="目次"><h2>目次</h2><ul><li data-pc-help><a href="#save">Xで投稿を保存する</a></li><li data-pc-help><a href="#organize">探す・分類する</a></li><li data-pc-help><a href="#export">画像付きで書き出す</a></li><li data-pc-help><a href="#batch">まとめて分類する</a></li><li data-pc-help><a href="#backup">引っ越しと復元</a></li><li><a href="#pc-install">Windowsで初めて使う</a></li><li><a href="#mobile-start">スマホと同期する</a></li><li><a href="#mobile-list">保存一覧を使う</a></li><li><a href="#mobile-edit">メモや分類を変える</a></li><li><a href="#mobile-trash">ごみ箱から戻す</a></li><li><a href="#mobile-export">投稿を選んで書き出す</a></li><li><a href="#share-download">投稿を共有する・動画を保存する</a></li><li><a href="#mobile-trouble">投稿や変更が出ないとき</a></li><li><a href="#making-of">小話</a></li></ul></nav>
+    <nav aria-label="目次"><h2>目次</h2><ul><li data-pc-help><a href="#save">Xで投稿を保存する</a></li><li data-pc-help><a href="#organize">探す・分類する</a></li><li data-pc-help><a href="#export">画像付きで書き出す</a></li><li data-pc-help><a href="#batch">まとめて分類する</a></li><li data-pc-help><a href="#backup">引っ越しと復元</a></li><li><a href="#pc-install">Windowsで初めて使う</a></li><li><a href="#mobile-start">スマホと同期する</a></li><li><a href="#mobile-list">保存一覧を使う</a></li><li><a href="#mobile-priority">古い投稿をスマホで見る</a></li><li><a href="#mobile-export">投稿を選んで書き出す</a></li><li><a href="#share-download">投稿を共有する・動画を保存する</a></li><li><a href="#mobile-trouble">投稿が出ないとき</a></li><li><a href="#making-of">小話</a></li></ul></nav>
     <article>
       <section id="save" data-pc-help><h2>Xで投稿を保存する</h2>
         <ol><li>Xの投稿の操作列で、右端の栞を押します。チェックが付くと登録済みです。</li>
@@ -73,38 +73,22 @@
       <section id="mobile-list" class="mobile-guide">
         <h2>保存一覧を使う</h2>
         <div class="manual-layout">
-          <ol class="manual-steps">
-            <li><strong>URLを追加</strong>で、コピーしたURLを貼り付けます。本文を残す場合は本文欄にも入力し、「追加」を押します。</li>
-            <li><strong>更新</strong>で、PCから送られた投稿や変更を取り込みます。</li>
-            <li><strong>分類の「＋」</strong>で、分類を作成・改名・削除できます。PCと共通の分類です。</li>
-          </ol>
-          <figure><img src="help-media/phone-list.png" width="390" height="488" alt="スマホの保存一覧。1はURLを追加、2は更新、3は分類の管理" loading="lazy"><figcaption>スマホの保存一覧</figcaption></figure>
-        </div>
-        <p>投稿を探すには、上の検索欄や「すべて」「未分類」を使います。投稿のタグアイコンにピンクの点があれば未分類です。</p>
-      </section>
-      <section id="mobile-edit" class="mobile-guide">
-        <h2>メモや分類を変える</h2>
-        <div class="manual-layout">
           <div>
-            <p>保存一覧で投稿をタップすると、詳細が開きます。</p>
-            <ol class="manual-steps">
-              <li><strong>分類を変更</strong>で、入れたい分類にチェックを付け、「保存」を押します。</li>
-              <li><strong>メモ</strong>を書き換えたら、「変更を保存」を押します。</li>
-              <li><strong>ごみ箱アイコン</strong>で、投稿を保存庫のごみ箱へ移します。</li>
-            </ol>
+            <p>上の検索欄や左の分類から投稿を探します。投稿のタグアイコンにピンクの点があれば未分類です。</p>
+            <p>投稿をタップすると本文とメモが開きます。保存・分類・メモの編集・ごみ箱の操作はPCで行います。</p>
+            <p>PCで保存したばかりの投稿を見るときは、PCで「今すぐ同期」を押してからスマホで「更新」を押します。</p>
           </div>
-          <figure><img src="help-media/phone-detail.png" width="390" height="730" alt="投稿の詳細。1は分類変更、2はメモの保存、3はごみ箱への移動" loading="lazy"><figcaption>スマホの投稿詳細</figcaption></figure>
+          <figure><img src="help-media/phone-list.png" width="390" height="488" alt="スマホの保存一覧。上部に検索欄、一覧の上に同期件数と更新ボタン" loading="lazy"><figcaption>スマホの保存一覧</figcaption></figure>
         </div>
       </section>
-      <section id="mobile-trash" class="mobile-guide">
-        <h2>ごみ箱から投稿を戻す</h2>
-        <div class="manual-layout">
-          <ol class="manual-steps">
-            <li>保存一覧の左にある<strong>ごみ箱</strong>を開きます。</li>
-            <li>戻したい投稿の<strong>丸い矢印</strong>（ごみ箱から戻す）を押します。投稿は「すべて」に戻ります。</li>
-          </ol>
-          <figure><img src="help-media/phone-trash.png" width="390" height="592" alt="スマホのごみ箱。1はごみ箱の入口、2は該当する投稿を戻すボタン" loading="lazy"><figcaption>スマホのごみ箱</figcaption></figure>
-        </div>
+      <section id="mobile-priority" class="mobile-guide">
+        <h2>古い投稿をスマホで見る</h2>
+        <ol class="manual-steps">
+          <li>PCのツイ拓で投稿を探し、詳細を開きます。</li>
+          <li><strong>「スマホで優先」</strong>を押します。もう一度押すと指定を外せます。</li>
+          <li>PCで「今すぐ同期」を押し、スマホの一覧で「更新」を押します。</li>
+        </ol>
+        <p>スマホ用コピーは新しい投稿1,800件と優先200件までです。容量の上限に達すると、件数はこれより少なくなります。古い投稿や取得版はPCの保存庫で引き続き見られます。</p>
       </section>
       <section id="mobile-export" class="mobile-guide">
         <h2>投稿を選んで書き出す</h2>
@@ -128,18 +112,18 @@
         </ul>
       </section>
       <section id="mobile-trouble" class="mobile-guide">
-        <h2>投稿や変更が表示されないとき</h2>
+        <h2>投稿が表示されないとき</h2>
         <details>
           <summary>新しい投稿が見つからない</summary>
-          <p>PCで「今すぐ同期」を押します。「同期済み」と出たら、スマホの保存一覧で「更新」を押します。初回は投稿を数回に分けて送るため、件数が少しずつ増えます。</p>
+          <p>PCで「今すぐ同期」を押します。「同期済み」と出たら、スマホの保存一覧で「更新」を押します。</p>
         </details>
         <details>
-          <summary>「PCへの反映待ち」と出ている</summary>
-          <p>スマホで送った変更は、PCのツイ拓が同期すると保存庫に入ります。すぐ反映させるときは、PCで「今すぐ同期」を押してからスマホで「更新」を押します。</p>
+          <summary>古い投稿が見つからない</summary>
+          <p>スマホ用コピーの上限に達すると、古い投稿から表示範囲を外れます。PCで投稿を検索し、「スマホで優先」を押すと、次の同期で優先して送られます。</p>
         </details>
         <details>
-          <summary>「URLを追加」や編集ボタンが出ない</summary>
-          <p>Chromeの拡張機能画面で「ツイ拓」を再読み込みし、保存一覧の「設定」からスマホ同期を開きます。「今すぐ同期」を押したあと、スマホ版を更新します。</p>
+          <summary>更新前の同期データと表示される</summary>
+          <p>Windows版とChrome・Edgeの拡張を更新し、PCで「今すぐ同期」を押します。PCが以前スマホから送った変更を処理してから、新しい方式に切り替わります。</p>
         </details>
       </section>
       <section id="making-of">
@@ -162,14 +146,24 @@
         </figure>
         <figure>
           <figcaption>スマホも使うとき</figcaption>
-          <ol class="data-flow two-way" aria-label="PCの保存庫とスマホがFirebaseを経由して同期する経路">
-            <li><strong>PCのツイ拓</strong><span>保存庫の差分を送信・受信</span></li>
-            <li><strong>Firebase</strong><span>アカウントごとに投稿と変更を保持</span></li>
-            <li><strong>スマホのブラウザー</strong><span>同じアカウントで閲覧・編集</span></li>
+          <ol class="data-flow" aria-label="PCの保存庫とスマホがFirebaseを経由して同期する経路">
+            <li><strong>PCのツイ拓</strong><span>表示用の本文・メモ・分類を送る</span></li>
+            <li><strong>Firebase</strong><span>新しい投稿と優先指定した投稿を保持</span></li>
+            <li><strong>スマホのブラウザー</strong><span>同じアカウントで閲覧・書き出し</span></li>
           </ol>
         </figure>
         </div>
-        <p>スマホで変更したメモや分類は、次にPCが同期すると保存庫へ反映されます。画像・動画の本体は普段の同期には入れません。画像付きHTMLを作るときは、配信元から取れた画像を縮めてファイルに入れます。記録した本文やメモは、PCの保存庫から見返せます。</p>
+        <p>スマホで見られる投稿は最大2,000件です。PCには以前の投稿や取得版が残り、全期間を検索できます。画像・動画の本体は普段の同期には入れません。画像付きHTMLを作るときは、配信元から取れた画像を縮めてファイルに入れます。記録した本文やメモは、PCの保存庫から見返せます。</p>
+        <details id="development-prompts">
+          <summary data-copy="provenance">制作で使ったプロンプト</summary>
+          <p><time datetime="2026-11-28">2026-11-28</time> · <span data-copy="origin">ChatGPTとのやりとり。実装はCodex。</span></p>
+          <label>Language <select id="help-language"></select></label>
+          <h4 data-copy="user">本人の発言（原文・抜粋）</h4>
+          <blockquote lang="ja"><p>拡張機能側(というかPCの保存側)では絶対にデータは残しておいて欲しい。それでいてスマホ側はただの閲覧専用なのでまあ多少は過去のが見えなくなっても構いません。また今のままでは結局は3年ちょっとでいっぱいになるってことじゃないですか？それも出来れば改善して欲しい。</p></blockquote>
+          <blockquote lang="ja"><p>それと今後作るアプリやサイトに関して、小話の箇所に、制作で使用したChatGPTのプロンプトとその回答を貼り付けて欲しい(長くなってしまうと思うので工夫して。私の発言だけでもいいかもしれない。論文とか書くときには参考文献欄にこういう記述必要でしょ)</p></blockquote>
+          <h4 data-copy="answer">ChatGPTの回答（要約）</h4>
+          <p data-copy="summary">投稿はPCのSQLiteに残し続け、スマホ用のFirebaseには新しい投稿とPCで優先指定した投稿を上限まで置く。容量の見積もりは仮定を置いた例なので、実装前に保存庫を測って上限を決める。</p>
+        </details>
         <h3>制作の流れ</h3>
         <ol class="release-flow" aria-label="ツイ拓の主な更新">
           <li><time datetime="2026-10">2026年10月</time><h4>X保存庫</h4><p>PCに投稿を保存し、検索・分類できるようにしました。画像URL・引用・動画の表紙も保存対象に加わりました。</p></li>
@@ -178,6 +172,7 @@
           <li><time datetime="2026-11-27">11月27日</time><h4>スマホ同期</h4><p>PCの保存庫がスマホでも開けるようになり、同じ分類を使った整理、メモ、ごみ箱にも対応しました。</p></li>
           <li><time datetime="2026-11-28">11月28日</time><h4>選んだ投稿の書き出しと共有</h4><p>一覧を一つにまとめ、投稿を選んで書き出せるようにしました。公開動画・GIFの保存とスマホの標準共有も加わりました。</p></li>
           <li><time datetime="2026-11-28">11月28日</time><h4>鳥の拓印</h4><p>ツベ拓に合わせて鳥のアイコンを描き直し、小話に保存の仕組みと制作の流れを載せました。</p></li>
+          <li><time datetime="2026-11-28">11月28日</time><h4>スマホ用コピーの上限</h4><p>PCに保存庫を持ち、スマホには新しい投稿と優先した投稿を送る方式に変えました。</p></li>
         </ol>
       </section>
     </article>

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "ツイ拓",
-  "version": "1.4.7",
+  "version": "1.4.8",
   "description": "Xの投稿をPCに保存・分類・書き出し。希望する場合はスマホとも同期できます。",
   "permissions": [
     "storage",
