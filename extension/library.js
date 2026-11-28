@@ -2,7 +2,7 @@ import {icon,iconOnly} from './icons.js';
 import {archiveActions, exportNotice} from './archive-actions.mjs';
 import {createAttachments,createAvatar,closeViewer,videoSaveButton,releaseMedia,richText} from './media.js';
 import './header.mjs';
-const release='1.4.6';
+const release='1.4.7';
 const $=id=>document.getElementById(id);
 const state={view:'all',category:'',query:'',offset:0,total:0,categories:[],current:null,prefs:{},busy:false,selectedVersion:null};
 const views=[['all','すべて'],['uncategorized','未分類']];

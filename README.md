@@ -4,7 +4,7 @@ Xの投稿をWindowsのPCに保存し、あとで本文・投稿者・メモか�
 
 ## Windowsで使う
 
-[Windows版ZIPをダウンロード](https://github.com/wings0178/twitaku/releases/download/v1.4.6/Twitaku-1.4.6-Windows-x64.zip)
+[Windows版ZIPをダウンロード](https://github.com/wings0178/twitaku/releases/download/v1.4.7/Twitaku-1.4.7-Windows-x64.zip)
 
 1. ZIPを右クリックして「すべて展開」を選びます。展開したツイ拓のフォルダーを開きます。
 2. フォルダー内の「接続設定を登録.cmd」をダブルクリックします。画面に `X_LIBRARY_INSTALLED` と出たら、キーを押して閉じます。

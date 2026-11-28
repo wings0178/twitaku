@@ -10,6 +10,6 @@
   "background_color": "#ffffff",
   "icons": [
     {"src": "icons/128.png", "sizes": "128x128", "type": "image/png"},
-    {"src": "icons/bookmark.svg", "sizes": "any", "type": "image/svg+xml"}
+    {"src": "icons/512.png", "sizes": "512x512", "type": "image/png"}
   ]
 }
