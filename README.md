@@ -2,6 +2,12 @@
 
 Xの投稿をWindowsのPCに保存し、あとで本文・投稿者・メモから検索できるツールです。同じ投稿に複数の分類を付けたり、必要な投稿をMarkdown、JSON、画像付きHTMLなどで書き出したりできます。
 
+## アカウント連携なしで使う
+
+[ツイ拓 ローカル版（Windows）のダウンロードと入れ方](https://github.com/wings0178/twitaku/releases/tag/v1.4.12-local)
+
+Xの投稿を自分のPCに保存する配布版です。Chrome／Edgeの拡張とWindows用の保存プログラムが入っています。
+
 ## Windowsで使う
 
 [Windows版ZIPをダウンロード](https://github.com/wings0178/twitaku/releases/download/v1.4.8/Twitaku-1.4.8-Windows-x64.zip)
