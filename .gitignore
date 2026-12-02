@@ -1,0 +1,9 @@
+/.build/
+/app/
+/settings.json
+/settings.tmp
+/native-manifest.json
+/保存データ/
+*.sqlite*
+*.lnk
+__pycache__/

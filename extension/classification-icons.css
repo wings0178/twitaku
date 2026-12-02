@@ -1,0 +1,54 @@
+.classification-icon {
+  width: 1em;
+  height: 1em;
+  flex: none;
+  vertical-align: -0.12em;
+}
+
+.classification-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+}
+
+.classification-picker {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.classification-picker legend { margin-bottom: 0.45rem; padding: 0; }
+.classification-picker .classification-options { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.classification-picker .classification-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 6rem), 1fr));
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+}
+.classification-picker [hidden] { display: none; }
+.classification-picker .classification-option {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.35em;
+  min-height: 44px;
+  padding: 0.3rem 0.45rem;
+  line-height: 1.2;
+  font-size: 0.82rem;
+}
+.classification-picker .classification-option[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2px currentColor;
+  font-weight: 700;
+}
+.classification-picker .classification-option:focus-visible,
+.classification-picker summary:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.classification-picker .classification-browse { margin-top: 0.65rem; }
+.classification-picker summary { cursor: pointer; padding: 0.45rem 0; }
+.classification-picker .classification-search { max-width: 100%; width: 100%; margin: 0.3rem 0; }
+.classification-picker .classification-group h3 { margin: 0.65rem 0 0; font-size: 0.88rem; }
+.classification-picker .classification-empty { margin: 0.5rem 0; }
+
+.classification-editor form { display: grid; gap: 0.8rem; }
+.classification-editor .classification-editor-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.55rem; }

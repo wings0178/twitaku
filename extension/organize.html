@@ -1,0 +1,14 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ツイ拓｜まとめて分類</title><link rel="stylesheet" href="help.css"><script type="module" src="organize.js"></script></head>
+<body><header class="top"><strong>ツイ拓</strong><a href="library.html">保存庫に戻る</a></header>
+<main class="batch"><h1>まとめて分類</h1>
+<form id="read"><label>検索 <input id="query" type="search" maxlength="300"></label>
+<label><input id="uncategorized" type="checkbox" checked>未分類のみ</label><button>検索</button></form>
+<p>投稿ID、本文の抜粋、メモの抜粋、現在の分類IDの順です。</p>
+<pre id="output" aria-label="分類候補"></pre>
+<p><button id="previous" type="button" disabled>前へ</button> <button id="next" type="button" disabled>次へ</button></p>
+<form id="write"><label for="assignments">分類の追加</label>
+<p><code>{"投稿ID":["分類ID"]}</code></p>
+<textarea id="assignments" rows="5" required maxlength="150000" spellcheck="false"></textarea>
+<button>保存</button></form><p id="status" role="status"></p>
+</main></body></html>

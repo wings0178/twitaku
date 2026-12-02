@@ -1,0 +1,52 @@
+{
+  "manifest_version": 3,
+  "name": "ツイ拓（ローカル版）",
+  "version": "1.4.12",
+  "description": "Xの投稿をWindowsのPCに保存し、分類・検索・書き出しできます。",
+  "permissions": [
+    "storage",
+    "nativeMessaging",
+    "contextMenus"
+  ],
+  "optional_host_permissions": [
+    "https://pbs.twimg.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "ツイ拓を開く",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png"
+    }
+  },
+  "options_page": "library.html",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://x.com/*",
+        "https://twitter.com/*"
+      ],
+      "js": [
+        "x-adapter.js"
+      ],
+      "css": [
+        "x-buttons.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'"
+  },
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAz0K7618braFxvZqa+eHWeKl6/jwm9BO8EltByYooySCM/4r02NSTO9AgXFlL47bv9i1kr9/LplwXAM3zZ7wZDb7IJcZ3XeB8p3VIy32PeilqlnqleautvVffUdFRdPD16B3e2vC4Udsr0kz1MWLjnXzzCePzDOc3SjlXGKYw432nI+rSeBAOu6kOLjAflCXlr5timXb75TBW6e0hf+0nW5Tcmi6CO3FjUJ+kWEFlxo5WVQ7oUfsPnUl4ejXSySIdf2+XU2GTvYIc9z1I3yRstb/Sn9zte2OBvCsR+EomVEcl4fI90m5OqPlhY2RI0gVjS6ezl/yHMyRQDb+ICwiskwIDAQAB",
+  "version_name": "1.4.12 ローカル版"
+}

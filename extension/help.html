@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ja" data-surface="pc"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ツイ拓の使い方</title><link rel="icon" href="icons/32.png"><link rel="stylesheet" href="help.css"><script src="help.js" defer></script></head>
+<body><header class="top"><span><img src="icons/128.png" alt="" width="32" height="32"><strong>ツイ拓</strong></span><a data-extension-only href="library.html">保存庫に戻る</a><a data-web-help href="./">保存一覧に戻る</a></header>
+<main><h1>ツイ拓の使い方</h1>
+  <div class="layout">
+    <nav aria-label="目次"><h2>目次</h2><ul><li data-pc-help><a href="#save">Xで投稿を保存する</a></li><li data-pc-help><a href="#organize">探す・分類する</a></li><li data-pc-help><a href="#export">画像付きで書き出す</a></li><li data-pc-help><a href="#batch">まとめて分類する</a></li><li data-pc-help><a href="#backup">引っ越しと復元</a></li><li><a href="#pc-install">Windowsで初めて使う</a></li><li><a href="#select-export">投稿を選んで書き出す</a></li><li><a href="changelog.html">更新履歴</a></li></ul></nav>
+    <article>
+      <section id="save" data-pc-help><h2>Xで投稿を保存する</h2>
+        <ol><li>Xの投稿の操作列で、右端の栞を押します。チェックが付くと登録済みです。</li>
+        <li>同じ操作列の一覧アイコン、またはブラウザーのツイ拓アイコンで保存庫を開きます。</li></ol>
+        <p>設定の「いいねした投稿も保存」がオンなら、このブラウザーで押したXのいいねも同じ保存一覧に入ります。</p>
+        <p>PC版だけ使う場合は「URLを追加」から登録できます。本文が取得されていないときは、メモに残せます。</p>
+      </section>
+      <section id="organize" data-pc-help><h2>探す・分類する</h2>
+        <ol><li>上の検索欄に語句を入れるか、左の「未分類」や分類名を開きます。</li>
+        <li>投稿の下にある「分類を追加・外す」を押し、分類にチェックを付けて「変更を保存」を押します。1件を複数の分類に入れられます。</li>
+        <li>分類を作るときは、左の「分類」の横にある「＋」を押します。</li></ol>
+              </section>
+      <section id="export" data-pc-help><h2>PCで書き出す</h2>
+        <p>Chrome・Edgeの保存一覧では、<a href="#select-export">投稿を選んで書き出す</a>手順を使います。Windowsの本体アプリでは投稿をクリックして選び、複数選ぶときは Ctrl キーを押しながらクリックします。「書き出し」→「選んだ投稿」から形式を選べます。</p>
+        <p>画像付きHTMLを印刷するときは、保存したファイルをブラウザーで開き、上の「標準」「画像を大きく」「2段組」から選びます。PDFにする場合は印刷画面で「PDFに保存」を選びます。</p>
+      </section>
+      <section id="batch" data-pc-help><h2>複数の投稿をまとめて分類する</h2>
+        <p>拡張機能の「使い方」から「まとめて分類」を開くと、投稿のID、本文の抜粋、現在の分類が表示されます。</p><p data-extension-only><a href="organize.html">まとめて分類を開く</a></p>
+        <p>「分類の追加」に投稿IDと分類IDの組を貼り付けて保存します。今ある分類に追加されます。</p>
+      </section>
+      <section id="backup" data-pc-help><h2>引っ越しと復元</h2>
+        <p>「設定」の「保存庫」にある「バックアップ」で、本文・メモ・分類をSQLiteファイルに保存できます。戻すときは同じ欄の「バックアップから復元」を使います。</p>
+        <p>画像そのものを手元に残す場合は「画像付きHTML」か、拡大表示した画像の「JPEGで保存」を使います。</p>
+      </section>
+      <section id="pc-install"><h2>Windowsで初めて使う</h2>
+        <ol><li>配布ZIPをすべて展開して、フォルダー内の「接続設定を登録.cmd」を実行します。</li><li>Chromeの <code>chrome://extensions</code> またはEdgeの <code>edge://extensions</code> を開き、開発者モードをオンにします。</li><li>「パッケージ化されていない拡張機能を読み込む」または「展開して読み込み」で <code>extension</code> フォルダーを選び、Xを再読み込みします。</li></ol>
+        <p>投稿とメモはWindows側の「保存データ」フォルダーに保存します。</p>
+      </section>
+      <section id="select-export"><h2>投稿を選んで書き出す</h2><p>保存一覧の「選択」を押し、対象の投稿にチェックを入れます。「書き出す」を押して、形式と保存先を選びます。</p></section>
+    </article>
+  </div>
+</main></body></html>
